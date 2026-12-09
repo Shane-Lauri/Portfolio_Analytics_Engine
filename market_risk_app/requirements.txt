@@ -5,3 +5,4 @@ numpy>=1.26
 matplotlib>=3.8
 certifi
 mpmath
+scipy
