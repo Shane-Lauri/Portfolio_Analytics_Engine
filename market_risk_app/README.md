@@ -1,6 +1,3 @@
-Readme · MD
-Copy
-
 # Market Risk Engine — Local Web App
 
 A Flask-powered local website that wraps your `Market_Risk_spglobal` Python library
@@ -13,7 +10,7 @@ and lets you run VaR calculations and stress tests from any browser.
 Place `market_risk_app/` **next to** (i.e. as a sibling of) `Market_Risk_spglobal/`:
 
 ```
-C:\Users\franc\Downloads\VSC\AdSynthAI\
+Portfolio_Analytics_Engine/
 │
 ├── Market_Risk_spglobal\           ← YOUR EXISTING LIBRARY (unchanged)
 │   ├── bin_t_stu_var.py
@@ -37,12 +34,9 @@ C:\Users\franc\Downloads\VSC\AdSynthAI\
         └── index.html
 ```
 
-> **Important:** `app.py` auto-detects the library path as `../Market_Risk_spglobal`.
-> If you put this folder somewhere else, edit the `LIBRARY_ROOT` variable near the
-> top of `app.py`:
-> ```python
-> LIBRARY_ROOT = Path(r"C:\path\to\Market_Risk_spglobal")
-> ```
+> **Note:** `app.py` finds the library automatically as `../Market_Risk_spglobal`.
+> If you move this folder somewhere else, edit the `LIBRARY_ROOT` variable near the
+> top of `app.py`.
 
 ---
 
@@ -51,7 +45,7 @@ C:\Users\franc\Downloads\VSC\AdSynthAI\
 ### 1 – Install dependencies
 
 ```bash
-pip install flask yfinance pandas numpy matplotlib certifi mpmath
+pip install flask yfinance pandas numpy matplotlib certifi mpmath scipy
 ```
 
 Or use the requirements file:
@@ -97,11 +91,6 @@ def run_(
 ) -> tuple[pd.DataFrame, matplotlib.figure.Figure]:
     ...
 ```
-
-### 3 – Add `historical_var.py` to `Market_Risk_spglobal/`
-
-If you don't have one yet, use the stub provided (`historical_var_stub.py`) as a
-starting point — rename it and drop it into your library folder.
 
 ---
 

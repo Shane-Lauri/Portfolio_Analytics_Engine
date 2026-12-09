@@ -13,8 +13,8 @@ from pathlib import Path
 from flask import Flask, render_template, request, jsonify
 
 # ── Path setup ─────────────────────────────────────────────────────────────────
-# Adjust this to point at your actual Market_Risk_spglobal folder
-LIBRARY_ROOT = Path(r"C:\Users\franc\Downloads\VSC\Portfolio_Analytics_Engine\Market_Risk_spglobal")
+# Market_Risk_spglobal sits next to this app's folder in the repository
+LIBRARY_ROOT = Path(__file__).resolve().parent.parent / "Market_Risk_spglobal"
 sys.path.insert(0, str(LIBRARY_ROOT))
 sys.path.insert(0, str(LIBRARY_ROOT / "Monte_Carlo VaR"))
 sys.path.insert(0, str(LIBRARY_ROOT / "Stress_Testing"))
